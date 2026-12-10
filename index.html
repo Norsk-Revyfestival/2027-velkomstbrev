@@ -619,7 +619,7 @@ tell();
   const fullfil = mobil ? 'full-mobil-1.mp4' : 'full-pc-2.mp4';
   /* Hele filen hentes og spilles fra minnet (blob): da spiller den uten hakking, også på iPhone */
   const hent = url => fetch(url).then(r => { if (!r.ok) throw 0; return r.blob(); })
-    .then(b => URL.createObjectURL(new Blob([b], { type: 'mp4' }))).catch(() => null);
+    .then(b => URL.createObjectURL(new Blob([b], { type: 'video/mp4' }))).catch(() => null);
   let aktiv = v, fullKlar = false, byttet = false, fullStartet = false;
   const vis = () => { aktiv.classList.add('klar'); knapp.hidden = false; knapp.textContent = '❚❚'; knapp.setAttribute('aria-label','Pause bakgrunnsvideo'); };
   const prov = () => { const p = aktiv.play(); if (p && p.catch) p.catch(() => { knapp.hidden = false; knapp.textContent = '▶'; knapp.setAttribute('aria-label','Spill av bakgrunnsvideo'); }); };
