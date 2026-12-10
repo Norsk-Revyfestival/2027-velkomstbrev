@@ -617,8 +617,8 @@ tell();
   [v, v2].forEach(x => { x.muted = true; x.defaultMuted = true; x.playsInline = true;
     x.setAttribute('muted', ''); x.setAttribute('playsinline', ''); x.setAttribute('webkit-playsinline', ''); });
   if (mobil) v.poster = 'ute-hd-poster-mobil-2.jpg';
-  const startfil = mobil ? 'start-mobil-1.mp4' : 'start-pc-1.mp4';
-  const fullfil = mobil ? 'full-mobil-1.mp4' : 'full-pc-2.mp4';
+  const startfil = mobil ? 'start-mobil-2.mp4' : 'start-pc-1.mp4';
+  const fullfil = mobil ? 'full-mobil-2.mp4' : 'full-pc-2.mp4';
   /* Hele filen hentes og spilles fra minnet (blob): da spiller den uten hakking, også på iPhone */
   const hent = url => fetch(url).then(r => { if (!r.ok) throw 0; return r.blob(); })
     .then(b => URL.createObjectURL(new Blob([b], { type: 'video/mp4' }))).catch(() => null);
